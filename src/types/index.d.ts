@@ -1,4 +1,3 @@
-
 interface SignUpFormState {
   email: string;
   name: string;
