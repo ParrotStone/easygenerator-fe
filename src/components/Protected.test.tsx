@@ -8,7 +8,7 @@ describe('ProtectedRoute', () => {
   const fakeAuthValue = {
     user: { id: '1', name: 'Test User', email: 'a@b.com' },
     token: 'fake-token',
-    login: vitest.fn(),
+    authenticate: vitest.fn(),
     logout: vitest.fn(),
     ready: true,
   };
