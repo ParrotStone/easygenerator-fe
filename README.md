@@ -12,6 +12,10 @@ React + Vite + TypeScript frontend for the Full Stack Test Task. Uses:
 - Vitest for tests
 - Docker support
 
+#### Tech Choice Rationale
+
+> For this assignment, I opted for a React + TypeScript + Vite setup rather than a full framework like Next.js. This decision was driven by the need for simplicity, speed, and focus on the core authentication functionality. Using Vite keeps the project lightweight and improves development experience with faster builds without the overhead of server-side rendering or additional Next.js features.
+
 ## Setup
 
 #### 1. Install
