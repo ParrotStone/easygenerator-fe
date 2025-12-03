@@ -2,10 +2,12 @@ import { fetcher } from '@/api';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { ROUTES } from '@/constants';
 import { signupSchema } from '@/schemas/auth';
 import { zodResolver } from '@hookform/resolvers/zod';
 import React, { useCallback, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { useLocation } from 'wouter';
 import z from 'zod';
 import Message from '../Message';
 
@@ -25,18 +27,32 @@ const SignUpForm: React.FC<AuthFormProps> = ({ onSuccess }) => {
     mode: 'all',
     reValidateMode: 'onChange',
   });
-
+  const [, setLocation] = useLocation();
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string }>({
     type: 'success',
     text: '',
   });
 
   const onSubmit = useCallback(async ({ name, email, password }: SignupFormData) => {
-    const response = await fetcher('/auth/signup', 'POST', {
-      name,
-      email,
-      password,
-    });
+    setMessage({ type: 'error', text: '' });
+
+    try {
+      const data = await fetcher('/auth/signup', 'POST', {
+        name,
+        email,
+        password,
+      });
+
+      if (!data['access_token'] || !data.user) {
+        throw new Error(data.message || 'Sign up failed. Please check your inputs & try again.');
+      }
+
+      onSuccess(data['access_token'], data.user);
+      setLocation(ROUTES.home);
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred.';
+      setMessage({ type: 'error', text: errorMessage });
+    }
   }, []);
 
   return (
@@ -78,14 +94,18 @@ const SignUpForm: React.FC<AuthFormProps> = ({ onSuccess }) => {
           {errors.confirmPassword && <p className="text-red-500 text-sm mt-1">{errors.confirmPassword.message}</p>}
         </div>
 
-        <Button type="submit" className="w-full mt-12">
+        <Button type="submit" className="w-full mt-12" disabled={isSubmitting}>
           {isSubmitting ? 'Loading...' : 'Create Account'}
         </Button>
       </form>
 
       <div className="flex justify-center items-center gap-1 mt-6 text-center text-sm text-gray-600">
         Already have an account?{' '}
-        <button onClick={() => onSuccess} className="text-indigo-600 font-semibold hover:text-indigo-800">
+        <button
+          onClick={() => setLocation(ROUTES.login)}
+          className="text-indigo-600 font-semibold hover:text-indigo-800 cursor-pointer"
+          disabled={isSubmitting}
+        >
           Sign In
         </button>
       </div>
