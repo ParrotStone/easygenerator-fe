@@ -1,15 +1,25 @@
-export const API_BASE_URL = 'http://localhost:3000/auth';
+export const API_BASE_URL = 'http://localhost:3000';
 
 export const controller = new AbortController();
 const signal = controller.signal;
 
-export const fetcher = (url: string, method?: string, data?: unknown) =>
-  fetch(url, {
+export const fetcher = async (url: string, method?: string, data?: unknown, headers?: HeadersInit | undefined) => {
+  const res = await fetch(`${API_BASE_URL}${url}`, {
     method: method ?? 'GET',
     mode: 'cors',
     headers: {
       'Content-Type': 'application/json',
+      ...headers,
     },
     body: data ? JSON.stringify(data) : null,
     signal,
-  }).then((data) => data.json());
+  });
+
+  const json = await res.json();
+
+  if (!res.ok) {
+    throw new Error(json.message || 'Request failed');
+  }
+
+  return json;
+};
