@@ -3,6 +3,7 @@ import React from 'react';
 import { Route, Switch } from 'wouter';
 import SignInForm from './components/form/SignInForm';
 import SignUpForm from './components/form/SignUpForm';
+import { ProtectedRoute } from './components/ProtectedRoute';
 import { ROUTES } from './constants';
 import ProfilePageProps from './pages/Profile';
 
@@ -24,7 +25,9 @@ const Routes: React.FC<RoutesProps> = ({ user, onLoginSuccess, onLogout }) => {
       </Route>
 
       <Route path={ROUTES.home}>
-        {user ? <ProfilePageProps user={user} onLogout={onLogout} /> : <SignInForm onSuccess={onLoginSuccess} />}
+        <ProtectedRoute>
+          {user ? <ProfilePageProps user={user} onLogout={onLogout} /> : <SignInForm onSuccess={onLoginSuccess} />}
+        </ProtectedRoute>
       </Route>
     </Switch>
   );

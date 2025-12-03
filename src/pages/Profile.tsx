@@ -36,7 +36,7 @@ const ProfilePageProps: React.FC<ProfilePageProps> = ({ onLogout }) => {
       } catch (err) {
         const errorMessage = err instanceof Error ? err.message : 'Unknown error fetching profile.';
         setError(errorMessage);
-        // onLogout();
+        onLogout();
       } finally {
         setLoading(false);
       }
