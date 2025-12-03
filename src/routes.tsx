@@ -9,24 +9,24 @@ import ProfilePageProps from './pages/Profile';
 
 interface RoutesProps {
   user: UserData | null;
-  onLoginSuccess: (token: string, user: UserData) => void;
+  onSuccess: (token: string, user: UserData) => void;
   onLogout: () => void;
 }
 
-const Routes: React.FC<RoutesProps> = ({ user, onLoginSuccess, onLogout }) => {
+const Routes: React.FC<RoutesProps> = ({ user, onSuccess, onLogout }) => {
   return (
     <Switch>
       <Route path={ROUTES.login}>
-        <SignInForm onSuccess={onLoginSuccess} />
+        <SignInForm onSuccess={onSuccess} />
       </Route>
 
       <Route path={ROUTES.signup}>
-        <SignUpForm onSuccess={onLoginSuccess} />
+        <SignUpForm onSuccess={onSuccess} />
       </Route>
 
       <Route path={ROUTES.home}>
         <ProtectedRoute>
-          {user ? <ProfilePageProps user={user} onLogout={onLogout} /> : <SignInForm onSuccess={onLoginSuccess} />}
+          {user ? <ProfilePageProps user={user} onLogout={onLogout} /> : <SignInForm onSuccess={onSuccess} />}
         </ProtectedRoute>
       </Route>
     </Switch>

@@ -3,11 +3,11 @@ import { useAuth } from './context/AuthContext';
 import Routes from './routes';
 
 const App: React.FC = () => {
-  const { login, logout, user } = useAuth();
+  const { authenticate: login, logout, user } = useAuth();
 
   return (
     <div className="flex justify-center mt-12">
-      <Routes user={user} onLoginSuccess={login} onLogout={logout} />
+      <Routes user={user} onSuccess={login} onLogout={logout} />
     </div>
   );
 };

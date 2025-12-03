@@ -6,7 +6,7 @@ import { useLocation } from 'wouter';
 interface AuthContextValue {
   user: UserData | null;
   token: string | null;
-  login: (token: string, user: UserData) => void;
+  authenticate: (token: string, user: UserData) => void;
   logout: () => void;
   ready: boolean;
 }
@@ -34,7 +34,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setReady(true);
   }, []);
 
-  const login = (t: string, u: UserData) => {
+  const authenticate = (t: string, u: UserData) => {
     localStorage.setItem('accessToken', t);
     localStorage.setItem('user', JSON.stringify(u));
     setToken(t);
@@ -50,7 +50,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setLocation('/login');
   };
 
-  const value = useMemo(() => ({ user, token, login, logout, ready }), [user, token, ready]);
+  const value = useMemo(() => ({ user, token, authenticate, logout, ready }), [user, token, ready]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
